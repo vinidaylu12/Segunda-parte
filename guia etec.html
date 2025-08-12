@@ -11,33 +11,50 @@
             height: 100%;
         }
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Arial, sans-serif;
             margin: 0;
-            background-color: #a5a5a5;
+            background: linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%);
             min-height: 100vh;
         }
         header {
-            background-color: #a5a5a5;
-            color: white;
-            padding: 15px;
+            background-color: #fff;
+            color: #b71c1c;
+            padding: 0;
             text-align: center;
-            font-size: 1.5rem;
+            font-size: 1.7rem;
             position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 90px;
+        }
+        .logo {
+            height: 60px;
+            margin-right: 18px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            background: #ffffff;
+        }
+        .header-title {
+            font-weight: 600;
+            letter-spacing: 1px;
         }
         .menu-toggle {
             display: none;
             position: absolute;
             left: 15px;
-            top: 15px;
+            top: 50%;
+            transform: translateY(-50%);
             background: none;
             border: none;
-            color: white;
+            color: #b71c1c;
             font-size: 2rem;
             cursor: pointer;
         }
         nav {
             width: 100%;
-            background-color: #a5a5a5;
+            background: #b71c1c;
             color: white;
             padding: 0;
             display: flex;
@@ -45,40 +62,57 @@
             align-items: center;
             position: relative;
             z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
         nav a {
             color: white;
             text-decoration: none;
-            padding: 16px 32px;
+            padding: 18px 36px;
             display: block;
-            font-size: 1rem;
-            transition: background 0.2s, padding-left 0.2s;
+            font-size: 1.08rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            border-bottom: 3px solid transparent;
         }
-        nav a:hover {
-            background-color: hsl(0, 0%, 68%);
-            padding-left: 37px;
+        nav a:hover, nav a.active-link {
+            background-color: #fff;
+            color: #b71c1c;
+            border-bottom: 3px solid #b71c1c;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
         }
         .container {
             display: flex;
             flex-direction: column;
             align-items: center;
-            min-height: calc(100vh - 120px); /* 120px = header + nav aprox */
+            min-height: calc(100vh - 150px);
         }
         main {
-            background-color: white;
+            background-color: #fff;
             max-width: 900px;
             width: 100%;
-            margin: 32px auto;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin: 40px auto 0 auto;
+            border-radius: 14px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.09);
             height: 500px;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start; /* Alinha o conteúdo no topo */
+            justify-content: flex-start;
             align-items: center;
             overflow: auto;
             text-align: center;
-            padding-top: 40px; /* Espaço do topo */
+            padding: 40px 32px 0 32px;
+            transition: box-shadow 0.2s;
+        }
+        main h1, main h2 {
+            color: #b71c1c;
+            margin-top: 0;
+        }
+        main p {
+            color: #333;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 18px auto 0 auto;
         }
         section {
             display: none;
@@ -86,6 +120,17 @@
         }
         section.active {
             display: block;
+            animation: fadeIn 0.4s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        @media (max-width: 900px) {
+            main {
+                max-width: 98vw;
+                padding: 32px 6vw 0 6vw;
+            }
         }
         @media (max-width: 768px) {
             .menu-toggle {
@@ -95,29 +140,31 @@
                 flex-direction: column;
                 align-items: flex-start;
                 position: fixed;
-                top: 60px;
+                top: 90px;
                 left: -100%;
                 width: 70%;
                 max-width: 300px;
-                height: calc(100% - 60px);
+                height: calc(100% - 90px);
                 transition: left 0.3s;
-                background-color: #a5a5a5;
+                background-color: #b71c1c;
+                box-shadow: 2px 0 8px rgba(0,0,0,0.07);
             }
             nav.active {
                 left: 0;
             }
             nav a {
                 width: 100%;
-                padding: 16px 24px;
+                padding: 18px 24px;
                 font-size: 1.1rem;
+                border-bottom: none;
             }
             .container {
-                margin-top: 60px;
+                margin-top: 0;
             }
             main {
-                margin: 24px 8px;
+                margin: 24px 8px 0 8px;
                 height: 400px;
-                padding-top: 24px; /* Espaço do topo no mobile */
+                padding: 24px 4vw 0 4vw;
             }
         }
     </style>
@@ -125,10 +172,11 @@
 <body>
     <header>
         <button class="menu-toggle" id="menuBtn">&#9776;</button>
-        Guia ETEC
+        <img class="logo" src="https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2012/05/Logo-Etecs-1200x800-1.jpg" alt="Logo ETEC">
+        <span class="header-title">Guia ETEC</span>
     </header>
     <nav id="sidebar">
-        <a href="#home" data-section="home">Home</a>
+        <a href="#home" data-section="home" class="active-link">Home</a>
         <a href="#courses" data-section="courses">Cursos</a>
         <a href="#admissions" data-section="admissions">Admissões</a>
         <a href="#contact" data-section="contact">Contato</a>
@@ -137,19 +185,30 @@
         <main>
             <section id="home" class="active">
                 <h1>Bem-vindo ao Guia ETEC</h1>
-                <p>Este é um guia completo para estudantes interessados em ingressar nas Escolas Técnicas Estaduais (ETECs) de São Paulo. Aqui você encontrará informações sobre cursos, processos de admissão, e muito mais.</p>
+                <p>
+                    Este é um guia completo para estudantes interessados em ingressar nas Escolas Técnicas Estaduais (ETECs) de São Paulo.<br>
+                    Aqui você encontrará informações sobre cursos, processos de admissão, dicas e contatos úteis para sua jornada educacional.
+                </p>
             </section>
             <section id="courses">
                 <h2>Cursos</h2>
-                <p>Detalhes sobre os cursos oferecidos.</p>
+                <p>
+                    Descubra os cursos técnicos, integrados e de especialização oferecidos pelas ETECs.<br>
+                    Cada curso possui uma grade curricular específica e prepara você para o mercado de trabalho.
+                </p>
             </section>
             <section id="admissions">
                 <h2>Admissões</h2>
-                <p>Processo de admissão e requisitos.</p>
+                <p>
+                    Saiba como funciona o processo seletivo (Vestibulinho), os requisitos para inscrição, datas importantes e dicas para se preparar e garantir sua vaga.
+                </p>
             </section>
             <section id="contact">
                 <h2>Contato</h2>
-                <p>Formas de entrar em contato conosco.</p>
+                <p>
+                    Precisa de ajuda ou quer tirar dúvidas?<br>
+                    Entre em contato com a secretaria da ETEC mais próxima ou acesse o site oficial: <a href="https://www.vestibulinhoetec.com.br/" target="_blank" style="color:#b71c1c;text-decoration:underline;">vestibulinhoetec.com.br</a>
+                </p>
             </section>
         </main>
     </div>
@@ -161,17 +220,19 @@
             sidebar.classList.toggle('active');
         });
 
-        // Mostrar só a seção clicada
+        // Mostrar só a seção clicada e destacar link ativo
         const links = document.querySelectorAll('#sidebar a');
         const sections = document.querySelectorAll('main section');
         links.forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
                 const sectionId = link.getAttribute('data-section');
-                sections.forEach(sec => {
-                    sec.classList.remove('active');
-                });
+                // Troca seção
+                sections.forEach(sec => sec.classList.remove('active'));
                 document.getElementById(sectionId).classList.add('active');
+                // Destaca link ativo
+                links.forEach(l => l.classList.remove('active-link'));
+                link.classList.add('active-link');
                 if(window.innerWidth <= 768){
                     sidebar.classList.remove('active');
                 }
